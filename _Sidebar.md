@@ -20,4 +20,4 @@
   + [API 목록](https://github.com/cnslab-chambit/Teemo_backend/wiki/Tag-%EA%B4%80%EB%A0%A8-API#api-%EB%AA%A9%EB%A1%9D)
   + [상세 정보](https://github.com/cnslab-chambit/Teemo_backend/wiki/Tag-%EA%B4%80%EB%A0%A8-API#%EC%83%81%EC%84%B8-%EC%A0%95%EB%B3%B4)
 
-### UI 설계
+### [[UI 설계]](https://github.com/cnslab-chambit/Teemo_backend/wiki/%5BUI%5D)
