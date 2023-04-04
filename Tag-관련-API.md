@@ -95,11 +95,7 @@ GET /tags/{tagId} HTTP/1.1
 ### 4. 특정 tag 를 목적지로 설정
 **- 요청 예시**
 ```json
-POST /tags/{tagId}/subscribe HTTP/1.1
-Content-Type: application/json
-{
-  "memberId": 12345
-}
+POST /tags/{tagId}/subscribe?memberId=12345 HTTP/1.1
 ```
 
 **- 응답 예시(성공)**
@@ -115,11 +111,7 @@ Content-Type: application/json
 ### 5. 목적지로 설정한 tag 를 포기
 **- 요청 예시**
 ```json
-POST /tags/{tagId}/unsubscribe HTTP/1.1
-Content-Type: application/json
-{
-  "memberId": 12345
-}
+POST /tags/{tagId}/unsubscribe?memberId=12345 HTTP/1.1
 ```
 
 **- 응답 예시(성공)**
