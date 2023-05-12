@@ -3,15 +3,35 @@
 
 
 ## 속성
-- id: 채팅방의 고유 식별자를 저장한다. (Long)
-- 이메일(email): 회원의 이메일 주소를 저장한다. (String)
-- 비밀번호(password): 회원의 비밀번호를 저장한다. (String)
-- 생일(birthday): 회원의 생일을 LocalDate 형식으로 저장한다. (LocalDate)
-- 성별(gender): 회원의 성별을 MAN, WOMAN 중 하나로 저장한다. (Enum)
-- 역할(role): 회원의 역할을 HOST, GUEST, VIEWER 중 하나로 저장한다. (Enum)
-- Tag 정보(tag): 회원이 생성하거나 구독 중인 Tag 정보를 저장한다. (Tag)
-- host로서 참여 중인 채팅방 정보(hostChatrooms): 회원이 host로서 참여 중인 채팅방 정보를 최대 10개까지 저장할 수 있다. (List<Chatroom>)
-- guest로서 참여 중인 채팅방 정보(guestChatroom): 회원이 guest로서 참여 중인 채팅방 정보를 1개만 저장할 수 있다. (Chatroom)
+- id (unique):
+  + Long
+  + Db 탐색용 식별자
+
+<br></br>
+- email (unique):
+  + String 
+  + 이메일
+  + 로그인 시 사용 
+
+<br></br>
+- password:
+  + String
+  + 비밀번호 
+  + 로그인 시 사용
+
+<br></br>
+- 생일(birthday): 
+  + LocalDate ("yyyy-mm-dd")
+  + 모집 제약 조건
+
+<br></br>
+- 성별(gender): 
+  + Enum ({"M", "W", "N"})
+  + 모집 제약 조건
+
+<br></br>
+- 역할(role):
+  + Enum ({"HOST", "GUEST", "VIEWER"})
 
 
 ## 기능
