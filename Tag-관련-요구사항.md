@@ -77,7 +77,7 @@
     * 서버 시간을 기준으로 값이 설정되어야 한다.
 
 <br></br>
-- createdAt:
+- deletedAt:
   + LocalDateTime
   + Tag 삭제 시간
     * createdAt 를 기준으로 1시간 뒤, Tag 는 삭제돼야 한다.
