@@ -9,7 +9,7 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 
 ## [API 설계]
 ### Member 관련 API 목록
-| 요청 방식 | 엔드포인트 | 기능 | 요청시 데이터 | 응답 데이터 |
+| method | endPoint | 기능 | 요청시 데이터 | 응답 데이터 |
 | --- | --- | --- | --- | --- |
 | POST | /api/members/signup | 회원 생성 | CreateMemberRequest| HttpStatus |
 | GET | /api/members/find/{memberId} | 자기 정보 조회 | - | FindMemberResponse|
@@ -18,7 +18,7 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 
 
 ### Tag 관련 API 목록
-| 요청 방식 | 엔드포인트 | 기능 | 요청시 데이터 | 응답 데이터 |
+| method | endPoint | 기능 | 요청시 데이터 | 응답 데이터 |
 | --- | --- | --- | --- | --- |
 | POST | /api/tags/upload | 태그 생성 | memberId, latitude, longitude, title, detail, maxNum, targetGender, upperAge, lowerAge| HttpStatus |
 | GET | /api/tags/search | 주변 태그 검색 | memberId, latitude, longitude | [ {tagId,latitude,longitude},....,{tagId,latitude,longitude} ] |
