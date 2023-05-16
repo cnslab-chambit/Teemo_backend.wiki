@@ -7,6 +7,29 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 <br></br>
 <br></br>
 
+## [API 설계]
+### Member 관련 API 목록
+| 요청 방식 | 엔드포인트 | 기능 | 요청시 데이터 | 응답 데이터 |
+| --- | --- | --- | --- | --- |
+| POST | /api/members/signup | 회원 생성 | CreateMemberRequest| HttpStatus |
+| GET | /api/members/find/{memberId} | 자기 정보 조회 | - | FindMemberResponse|
+| PUT | /api/members/update | 회원 정보 수정 | - | ResponseEntity |
+| DELETE | /api/members/withdrawal/{memberId}| 회원 탈퇴 | - | ResponseEntity |
+
+
+### Tag 관련 API 목록
+| 요청 방식 | 엔드포인트 | 기능 | 요청시 데이터 | 응답 데이터 |
+| --- | --- | --- | --- | --- |
+| POST | /api/tags/upload | 태그 생성 | memberId, latitude, longitude, title, detail, maxNum, targetGender, upperAge, lowerAge| HttpStatus |
+| GET | /api/tags/search | 주변 태그 검색 | memberId, latitude, longitude | [ {tagId,latitude,longitude},....,{tagId,latitude,longitude} ] |
+| GET | /api/tags/find/{tagId} | 특정 태그 정보 검색 | tagId | tagId, title, maxNum, targetGender, upperAge, lowerAge, remainingTime, hostNickName, hostGender, hostAge |
+| POST | /api/tags/subscribe | 특정 태그 구독 | memberId, tagId | tagId, latitude, longitude |
+| POST | /api/tags/unsubscribe | 특정 태그 구독 취소 | memberId, tagId| HttpStatus |
+| DELETE | /api/tags/delete | 태그 삭제 | tagId| HttpStatus |
+
+<br></br>
+<br></br>
+
 ## [요구사항]
 
 ### Member 관련
@@ -56,9 +79,9 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 
 <br></br>
 
-### **Tag 관련**
+### {Tag 관련}
 
-#### 목적:
+#### 목적
 > 서비스에 생성된 Tag 정보를 저장하고, 호스트 및 게스트 정보를 관리하여 Tag에 대한 탐색 및 사용자의 참여 여부를 확인할 수 있다.
 
 #### 속성 및 제약조건
