@@ -8,7 +8,9 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 <br></br>
 
 ## [API 설계]
-### Member 관련 API 목록
+### {Member 관련} 
+
+#### API 목록
 | method | endPoint | 기능 | 요청시 데이터 | 응답 데이터 |
 | --- | --- | --- | --- | --- |
 | POST | /api/members/signup | 회원 생성 | email, password, nickname, birthday, gender| HttpStatus |
@@ -17,7 +19,8 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 | DELETE | /api/members/withdrawal/{memberId}| 회원 탈퇴 | memberId | HttpStatus |
 
 
-### Tag 관련 API 목록
+### {Tag 관련}
+#### API 목록
 | method | endPoint | 기능 | 요청시 데이터 | 응답 데이터 |
 | --- | --- | --- | --- | --- |
 | POST | /api/tags/upload | 태그 생성 | memberId, latitude, longitude, title, detail, maxNum, targetGender, upperAge, lowerAge| HttpStatus |
