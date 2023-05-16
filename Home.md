@@ -11,7 +11,7 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 ### Member 관련 API 목록
 | method | endPoint | 기능 | 요청시 데이터 | 응답 데이터 |
 | --- | --- | --- | --- | --- |
-| POST | /api/members/signup | 회원 생성 | email,password,nickname,birthday,gender| HttpStatus |
+| POST | /api/members/signup | 회원 생성 | email, password, nickname, birthday, gender| HttpStatus |
 | GET | /api/members/find/{memberId} | 자기 정보 조회 | memberId | email, password, nickname, birthday, gender, createdAt, deletedAt|
 | PUT | /api/members/update | 회원 정보 수정 | memberId, email, password, nickname | HttpStatus |
 | DELETE | /api/members/withdrawal/{memberId}| 회원 탈퇴 | memberId | HttpStatus |
