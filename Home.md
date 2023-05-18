@@ -24,7 +24,7 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 | method | endPoint | 기능 | 요청시 데이터 | 응답 데이터 |
 | --- | --- | --- | --- | --- |
 | POST | /api/tags/upload | 태그 생성 | memberId, latitude, longitude, title, detail, maxNum, targetGender, upperAge, lowerAge| HttpStatus |
-| GET | /api/tags/search | 주변 태그 검색 | memberId, latitude, longitude | [ {tagId,latitude,longitude},....,{tagId,latitude,longitude} ] |
+| GET | /api/tags/search | 주변 태그 검색 | memberId, latitude, longitude | [{tagId,latitude,longitude},....,{tagId,latitude,longitude}] |
 | GET | /api/tags/find/{tagId} | 특정 태그 정보 검색 | tagId | tagId, title, maxNum, targetGender, upperAge, lowerAge, remainingTime, hostNickName, hostGender, hostAge |
 | POST | /api/tags/subscribe | 특정 태그 구독 | memberId, tagId | tagId, latitude, longitude |
 | POST | /api/tags/unsubscribe | 특정 태그 구독 취소 | memberId, tagId| HttpStatus |
