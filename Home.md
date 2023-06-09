@@ -20,6 +20,29 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 | POST | /api/members/login | 로그인 | email, password | memberId, role |
 | GET | /api/members/logout/{memberId} | 로그아웃 | memberId | HttpStatus |
 
+1. 회원 생성
+```json
+POST /members HTTP/1.1
+Content-Type: application/json
+{
+    "email":"email@email.email",
+    "password":"password",
+    "nickname":"nickname",
+    "birthday":"2022-01-01",
+    "gender":"M"
+}
+```
+**- 응답 성공**
+```json
+HTTP/1.1 201 Created
+```
+
+2. 자기 정보 조회
+
+3. 회원 정보 수정
+
+4. 회원 탈퇴
+
 
 ### - Tag 관련
 #### API 목록
@@ -32,6 +55,55 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 | POST | /api/tags/unsubscribe | 특정 태그 구독 취소 | memberId, tagId| HttpStatus |
 | DELETE | /api/tags/delete | 태그 삭제 | tagId| HttpStatus |
 
+#### 사용 예시
+
+1. 회원 생성
+**- 요청 예시**
+```json
+POST /members HTTP/1.1
+Content-Type: application/json
+{
+    "memberId":2,
+    "latitude":	37.6236,
+    "longitude": 127.0614,
+    "title":"test",
+    "detail":"test", 
+    "maxNum":1,
+    "targetGender":"N",
+    "upperAge":70,
+    "lowerAge":10
+}
+```
+**- 응답 성공**
+```json
+HTTP/1.1 201 Created
+```
+
+2. 자기 정보 조회
+**- 요청 예시**
+```json
+GET /api/members/find?memberId=1 HTTP/1.1
+```
+**- 응답 성공**
+```json
+HTTP/1.1 200 OK
+```
+
+3. 특정 태그 정보 검색
+**- 요청 예시**
+```json
+GET /api/members/find?memberId=1 HTTP/1.1
+```
+**- 응답 성공**
+```json
+HTTP/1.1 200 OK
+```
+
+4. 태그 삭제
+
+
+
+
 ### - Chatroom 관련
 #### API 목록
 | method | endPoint | 기능 | 요청시 데이터 | 응답 데이터 |
@@ -40,6 +112,16 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 | GET | /api/chatrooms/search | 참여 가능한 채팅방 검색| memberId, tagId | [{chatroomId,nickname,age,gender,title},..,{chatroomId,nickname,age,gender,title}] |
 | GET | /api/chatrooms/enter/{chatroomId} | 채팅 내역 불러오기 | chatroomId | [{chatId, nickname, msg},..,{chatId, nickname, msg}] |
 | DELETE | /api/delete/{memberId}/{chatroomId} | 채팅방 삭제 | memberId, chatroomId | HttpStatus |
+
+
+1. 회원 생성
+
+2. 자기 정보 조회
+
+3. 회원 정보 수정
+
+4. 회원 탈퇴
+
 
 
 <br></br>
