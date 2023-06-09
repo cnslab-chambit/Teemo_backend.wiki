@@ -14,7 +14,7 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 | method | endPoint | 기능 | 요청시 데이터 | 응답 데이터 |
 | --- | --- | --- | --- | --- |
 | POST | /api/members/signup | 회원 생성 | email, password, nickname, birthday, gender| HttpStatus |
-| GET | /api/members/find/{memberId} | 자기 정보 조회 | memberId | email, password, nickname, birthday, gender, createdAt, deletedAt|
+| GET | /api/members/find/{memberId} | 자기 정보 조회 | memberId | email, nickname, birthday, gender, createdAt, deletedAt|
 | PUT | /api/members/update | 회원 정보 수정 | memberId, email, password, nickname | HttpStatus |
 | DELETE | /api/members/withdrawal/{memberId} | 회원 탈퇴 | memberId | HttpStatus |
 | POST | /api/members/login | 로그인 | email, password | memberId, role |
@@ -31,6 +31,16 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 | POST | /api/tags/subscribe | 특정 태그 구독 | memberId, tagId | tagId, latitude, longitude |
 | POST | /api/tags/unsubscribe | 특정 태그 구독 취소 | memberId, tagId| HttpStatus |
 | DELETE | /api/tags/delete | 태그 삭제 | tagId| HttpStatus |
+
+### - Chatroom 관련
+#### API 목록
+| method | endPoint | 기능 | 요청시 데이터 | 응답 데이터 |
+| --- | --- | --- | --- | --- |
+| POST | /api/chatrooms/create | 태그 생성 | memberId, tagId, latitude, longitude | HttpStatus |
+| GET | /api/chatrooms/search | 참여 가능한 채팅방 검색| memberId, tagId | [{chatroomId,nickname,age,gender,title},..,{chatroomId,nickname,age,gender,title}] |
+| GET | /api/chatrooms/enter/{chatroomId} | 채팅 내역 불러오기 | chatroomId | [{chatId, nickname, msg},..,{chatId, nickname, msg}] |
+| DELETE | /api/delete/{memberId}/{chatroomId} | 채팅방 삭제 | memberId, chatroomId | HttpStatus |
+
 
 <br></br>
 <br></br>
