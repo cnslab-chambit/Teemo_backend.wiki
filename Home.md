@@ -23,6 +23,8 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 #### 사용 예시
 
 1. 회원 생성
+
+`요청 예시`
 ```json
 POST /api/members/signup HTTP/1.1
 Content-Type: application/json
@@ -42,6 +44,8 @@ HTTP/1.1 201 Created
 ***
 
 2. 자기 정보 조회
+
+`요청 예시`
 ```json
 GET /api/members/find?memberId=9 HTTP/1.1
 ```
@@ -62,6 +66,8 @@ Content-Type: application/json
 ***
 
 3. 회원 정보 수정
+
+`요청 예시`
 ```json
 PUT /api/members/update HTTP/1.1
 Content-Type: application/json
@@ -80,6 +86,8 @@ HTTP/1.1 200 Ok
 ***
 
 4. 회원 접속 (로그인)
+
+`요청 예시`
 ```json
 POST /api/members/login HTTP/1.1
 Content-Type: application/json
@@ -102,6 +110,8 @@ Content-Type: application/json
 
 
 5. 회원 접속해제 (로그아웃)
+
+`요청 예시`
 ```json
 GET /api/members/logout/{memberId} HTTP/1.1
 ```
@@ -113,6 +123,8 @@ HTTP/1.1 200 Ok
 ***
 
 6. 회원 탈퇴
+
+`요청 예시`
 ```json
 DELETE /api/members/withdrawal/{memberId} HTTP/1.1
 ```
@@ -138,6 +150,8 @@ HTTP/1.1 204 No Content
 #### 사용 예시
 
 1. 태그 생성
+
+`요청 예시`
 ```json
 POST /api/tags/upload HTTP/1.1
 Content-Type: application/json
@@ -167,11 +181,12 @@ Content-Type: application/json
 ***
 
 2. 주변 태그 검색
-**- 요청 예시**
+
+`요청 예시`
 ```json
 GET /api/members/search?memberId=3&latitude=37.623662&longitude=127.061441 HTTP/1.1
 ```
-**- 응답 성공**
+`응답 성공`
 ```json
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -203,11 +218,12 @@ Content-Type: application/json
 
 
 3. 특정 태그 정보 검색
-**- 요청 예시**
+
+`요청 예시`
 ```json
 GET /api/tags/find/{tagId} HTTP/1.1
 ```
-**- 응답 성공**
+`응답 성공`
 ```json
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -229,7 +245,8 @@ Content-Type: application/json
 ***
 
 4. 특정 태그 구독
-**- 요청 예시**
+
+`요청 예시`
 ```json
 POST /api/tags/subscribe HTTP/1.1
 Content-Type: application/json
@@ -238,7 +255,7 @@ Content-Type: application/json
     "tagId": 2
 }
 ```
-**- 응답 성공**
+`응답 성공`
 ```json
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -253,7 +270,8 @@ Content-Type: application/json
 ***
 
 5. 특정 태그 구독
-**- 요청 예시**
+
+`요청 예시`
 ```json
 POST /api/tags/unsubscribe HTTP/1.1
 Content-Type: application/json
@@ -262,7 +280,7 @@ Content-Type: application/json
     "tagId": 2
 }
 ```
-**- 응답 성공**
+`응답 성공`
 ```json
 HTTP/1.1 200 OK
 
@@ -271,7 +289,8 @@ HTTP/1.1 200 OK
 ***
 
 6. 태그 삭제
-**- 요청 예시**
+
+`요청 예시`
 ```json
 DELETE /api/tags/delete HTTP/1.1
 Content-Type: application/json
@@ -280,7 +299,7 @@ Content-Type: application/json
     "tagId": 2
 }
 ```
-**- 응답 성공**
+`응답 성공`
 ```json
 HTTP/1.1 204 No Content
 ```
@@ -301,7 +320,7 @@ HTTP/1.1 204 No Content
 
 1. 채팅방 생성
 
-**- 요청 예시**
+`요청 예시`
 ```json
 POST /api/chatrooms/create HTTP/1.1
 Content-Type: application/json
@@ -312,7 +331,7 @@ Content-Type: application/json
     "longitude":127.06144
 }
 ```
-**- 응답 성공**
+`응답 성공`
 ```json
 HTTP/1.1 200 Ok
 {
@@ -328,11 +347,12 @@ HTTP/1.1 200 Ok
 ***
 
 2. 참여 가능한 채팅방 검색
-**- 요청 예시**
+
+`요청 예시`
 ```json
 GET /api/chatrooms/search?memberId=3&tagId=2 HTTP/1.1
 ```
-**- 응답 성공**
+`응답 성공`
 ```json
 HTTP/1.1 200 Ok
 [
@@ -350,11 +370,12 @@ HTTP/1.1 200 Ok
 ***
 
 3. 채팅 내역 불러오기
-**- 요청 예시**
+
+`요청 예시`
 ```json
 GET /api/chatrooms/enter/{chatroomId} HTTP/1.1
 ```
-**- 응답 성공**
+`응답 성공`
 ```json
 HTTP/1.1 200 Ok
 [
@@ -375,11 +396,12 @@ HTTP/1.1 200 Ok
 ***
 
 4. 채팅방 삭제
-**- 요청 예시**
+
+`요청 예시`
 ```json
 DELETE /api/chatrooms/delete/{memberId}/{chatroomId} HTTP/1.1
 ```
-**- 응답 성공**
+`응답 성공`
 ```json
 HTTP/1.1 204 No Content
 ```
