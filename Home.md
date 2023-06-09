@@ -20,10 +20,7 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 | POST | /api/members/login | 로그인 | email, password | memberId, role |
 | GET | /api/members/logout/{memberId} | 로그아웃 | memberId | HttpStatus |
 
-
-#### 요청-응답 예시
-
-***
+#### 사용 예시
 
 1. 회원 생성
 ```json
@@ -271,6 +268,8 @@ HTTP/1.1 200 OK
 
 ```
 
+***
+
 6. 태그 삭제
 **- 요청 예시**
 ```json
@@ -284,28 +283,108 @@ Content-Type: application/json
 **- 응답 성공**
 ```json
 HTTP/1.1 204 No Content
-
 ```
+
+***
 
 
 ### - Chatroom 관련
 #### API 목록
 | method | endPoint | 기능 | 요청시 데이터 | 응답 데이터 |
 | --- | --- | --- | --- | --- |
-| POST | /api/chatrooms/create | 태그 생성 | memberId, tagId, latitude, longitude | HttpStatus |
-| GET | /api/chatrooms/search | 참여 가능한 채팅방 검색| memberId, tagId | [{chatroomId,nickname,age,gender,title},..,{chatroomId,nickname,age,gender,title}] |
+| POST | /api/chatrooms/create | 채팅방 생성 | memberId, tagId, latitude, longitude | HttpStatus |
+| GET | /api/chatrooms/search | 참여 가능한 채팅방 검색 | memberId, tagId | [{chatroomId,nickname,age,gender,title},..,{chatroomId,nickname,age,gender,title}] |
 | GET | /api/chatrooms/enter/{chatroomId} | 채팅 내역 불러오기 | chatroomId | [{chatId, nickname, msg},..,{chatId, nickname, msg}] |
 | DELETE | /api/delete/{memberId}/{chatroomId} | 채팅방 삭제 | memberId, chatroomId | HttpStatus |
 
+#### 사용 예시
 
-1. 회원 생성
+1. 채팅방 생성
 
-2. 자기 정보 조회
+**- 요청 예시**
+```json
+POST /api/chatrooms/create HTTP/1.1
+Content-Type: application/json
+{
+    "memberId":3,
+    "tagId":2,
+    "latitude":37.6236, 
+    "longitude":127.06144
+}
+```
+**- 응답 성공**
+```json
+HTTP/1.1 200 Ok
+{
+    "chatroomId": 1,
+    "nickname": "nickname4",
+    "age": 28,
+    "gender": "W",
+    "title": "title4"
+}
 
-3. 회원 정보 수정
+```
 
-4. 회원 탈퇴
+***
 
+2. 참여 가능한 채팅방 검색
+**- 요청 예시**
+```json
+GET /api/chatrooms/search?memberId=3&tagId=2 HTTP/1.1
+```
+**- 응답 성공**
+```json
+HTTP/1.1 200 Ok
+[
+    {
+        "chatroomId": 1,
+        "nickname": "nickname4",
+        "age": 28,
+        "gender": "W",
+        "title": "title4"
+    }
+]
+
+```
+
+***
+
+3. 채팅 내역 불러오기
+**- 요청 예시**
+```json
+GET /api/chatrooms/enter/{chatroomId} HTTP/1.1
+```
+**- 응답 성공**
+```json
+HTTP/1.1 200 Ok
+[
+    {
+        "chatId": 101231312312,
+        "nickname": "nickname3",
+        "msg": "안녕하세요.",
+    },
+    {
+        "chatId": 2312311231223,
+        "nickname": "nickname5",
+        "msg": "안녕하세요~~",
+    }
+]
+
+```
+
+***
+
+4. 채팅방 삭제
+**- 요청 예시**
+```json
+DELETE /api/chatrooms/delete/{memberId}/{chatroomId} HTTP/1.1
+```
+**- 응답 성공**
+```json
+HTTP/1.1 204 No Content
+```
+
+***
 
 
 <br></br>
