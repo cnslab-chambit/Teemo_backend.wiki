@@ -16,7 +16,9 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 | POST | /api/members/signup | 회원 생성 | email, password, nickname, birthday, gender| HttpStatus |
 | GET | /api/members/find/{memberId} | 자기 정보 조회 | memberId | email, password, nickname, birthday, gender, createdAt, deletedAt|
 | PUT | /api/members/update | 회원 정보 수정 | memberId, email, password, nickname | HttpStatus |
-| DELETE | /api/members/withdrawal/{memberId}| 회원 탈퇴 | memberId | HttpStatus |
+| DELETE | /api/members/withdrawal/{memberId} | 회원 탈퇴 | memberId | HttpStatus |
+| POST | /api/members/login | 로그인 | email, password | memberId, role |
+| GET | /api/members/logout/{memberId} | 로그아웃 | memberId | HttpStatus |
 
 
 ### - Tag 관련
