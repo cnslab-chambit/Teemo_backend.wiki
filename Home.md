@@ -20,28 +20,111 @@ _(*우측 Sidebar를 통해 문서를 확인해 주시기 바랍니다.)_
 | POST | /api/members/login | 로그인 | email, password | memberId, role |
 | GET | /api/members/logout/{memberId} | 로그아웃 | memberId | HttpStatus |
 
+
+#### 요청-응답 예시
+
+***
+
 1. 회원 생성
 ```json
-POST /members HTTP/1.1
+POST /api/members/signup HTTP/1.1
 Content-Type: application/json
 {
     "email":"email@email.email",
-    "password":"password",
+    "password":"0123456789012345678901234567890123456789012345678901234567891234",
     "nickname":"nickname",
     "birthday":"2022-01-01",
     "gender":"M"
 }
 ```
-**- 응답 성공**
+`응답 성공`
 ```json
 HTTP/1.1 201 Created
 ```
 
+***
+
 2. 자기 정보 조회
+```json
+GET /api/members/find?memberId=9 HTTP/1.1
+```
+`응답 성공`
+```json
+HTTP/1.1 200 Ok
+Content-Type: application/json
+{
+    "email": "email@email.email",
+    "nickname": "nickname",
+    "birthday": "2022-01-01",
+    "gender": "M",
+    "createdAt": "2023-06-09",
+    "deletedAt": "2023-09-09"
+}
+```
+
+***
 
 3. 회원 정보 수정
+```json
+PUT /api/members/update HTTP/1.1
+Content-Type: application/json
+{
+    "memberId":9,
+    "email":"updateEmail@email.email",
+    "password":"0000000000000000000000000000000000000000000000000000000000000000",
+    "nickname":"새로운 닉네임"
+}
+```
+`응답 성공`
+```json
+HTTP/1.1 200 Ok
+```
 
-4. 회원 탈퇴
+***
+
+4. 회원 접속 (로그인)
+```json
+POST /api/members/login HTTP/1.1
+Content-Type: application/json
+{
+    "email": "updateEmail@email.email",
+    "password": "0000000000000000000000000000000000000000000000000000000000000000",
+}
+```
+`응답 성공`
+```json
+HTTP/1.1 200 Ok
+Content-Type: application/json
+{
+    "memberId": 9,
+    "role": "VIEWER"
+}
+```
+
+***
+
+
+5. 회원 접속해제 (로그아웃)
+```json
+GET /api/members/logout/{memberId} HTTP/1.1
+```
+`응답 성공`
+```json
+HTTP/1.1 200 Ok
+```
+
+***
+
+6. 회원 탈퇴
+```json
+DELETE /api/members/withdrawal/{memberId} HTTP/1.1
+```
+`응답 성공`
+```json
+HTTP/1.1 204 No Content
+```
+
+***
 
 
 ### - Tag 관련
