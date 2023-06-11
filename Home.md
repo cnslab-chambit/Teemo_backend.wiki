@@ -109,7 +109,7 @@ Content-Type: application/json
 ***
 
 
-5. 회원 접속해제 (로그아웃)
+5. 회원 접속 해제 (로그아웃)
 
 `요청 예시`
 ```json
@@ -269,7 +269,7 @@ Content-Type: application/json
 
 ***
 
-5. 특정 태그 구독
+5. 특정 태그 구독 해제
 
 `요청 예시`
 ```json
